@@ -1,0 +1,19 @@
+[project]
+name = "helloAgent"
+version = "0.1.0"
+description = "学习 AI Agent 的项目"
+requires-python = ">=3.10"
+dependencies = [
+    "openai",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: 集成测试，需要 DEEPSEEK_API_KEY 和网络连接",
+]
