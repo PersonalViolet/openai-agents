@@ -52,4 +52,12 @@ class SimpleQAAgent:
     def clear_history(self):
         self.conversation_history.clear()
 
+if __name__ == "__main__":
+    agent = SimpleQAAgent()
+    while True:
+        question = input("请输入问题：")
+        if question.lower() == "exit":
+            break
+        answer = agent.chat(question)
+        print(answer)
         

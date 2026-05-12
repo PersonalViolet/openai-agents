@@ -6,7 +6,14 @@
       "Bash(python -m pytest tests/test_react_agent.py::TestNewReactAgentIntegration -v -s)",
       "Bash(python -c \"import openai; print\\(f'openai version: {openai.__version__}'\\)\")",
       "Bash(python -m pytest tests/test_react_agent.py::TestOldReActAgentIntegration -v -s)",
-      "Bash(python -m pytest tests/ -v)"
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m pytest tests/test_plan_execute_agent.py -m \"not integration\" -v)",
+      "Bash(python -m pytest tests/test_plan_execute_agent.py -m \"integration\" -v -s)",
+      "Bash(python -m src.plan_execute_agent.plan_execute_agent)",
+      "Bash(python -m pytest tests/test_react_agent.py tests/test_basic_agent.py -m \"not integration\" -v)",
+      "Bash(python -c \"from src.plan_execute_agent import PlanExecuteAgent; agent = PlanExecuteAgent\\(\\); events = list\\(agent.run_stream\\('计算 1+1'\\)\\); [print\\(f'{e[\\\\\"type\\\\\"]}: {str\\(e.get\\(\\\\\"content\\\\\", e.get\\(\\\\\"steps\\\\\", e.get\\(\\\\\"result\\\\\", \\\\\"\\\\\"\\)\\)\\)\\)[:80]}'\\) for e in events]\")",
+      "Bash(python -m pytest tests/test_plan_execute_agent.py::TestPlanExecuteAgentIntegration::test_stream_run -v -s)",
+      "Bash(python -m pytest tests/test_plan_execute_agent.py -v)"
     ]
   }
 }
