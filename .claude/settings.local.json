@@ -13,7 +13,12 @@
       "Bash(python -m pytest tests/test_react_agent.py tests/test_basic_agent.py -m \"not integration\" -v)",
       "Bash(python -c \"from src.plan_execute_agent import PlanExecuteAgent; agent = PlanExecuteAgent\\(\\); events = list\\(agent.run_stream\\('计算 1+1'\\)\\); [print\\(f'{e[\\\\\"type\\\\\"]}: {str\\(e.get\\(\\\\\"content\\\\\", e.get\\(\\\\\"steps\\\\\", e.get\\(\\\\\"result\\\\\", \\\\\"\\\\\"\\)\\)\\)\\)[:80]}'\\) for e in events]\")",
       "Bash(python -m pytest tests/test_plan_execute_agent.py::TestPlanExecuteAgentIntegration::test_stream_run -v -s)",
-      "Bash(python -m pytest tests/test_plan_execute_agent.py -v)"
+      "Bash(python -m pytest tests/test_plan_execute_agent.py -v)",
+      "WebSearch",
+      "Bash(pip install *)",
+      "Bash(python -m pytest tests/test_mcp.py -m \"not integration\" -v)",
+      "Bash(python -c \"from fastmcp import FastMCP; mcp = FastMCP\\('Test'\\); print\\(type\\(mcp._tool_manager\\)\\); print\\(dir\\(mcp._tool_manager\\)\\)\")",
+      "Bash(python src/mcp_agent/mcp_client.py)"
     ]
   }
 }

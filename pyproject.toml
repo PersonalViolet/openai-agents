@@ -6,6 +6,7 @@ requires-python = ">=3.10"
 dependencies = [
     "openai",
     "python-dotenv",
+    "fastmcp",
 ]
 
 [project.optional-dependencies]
